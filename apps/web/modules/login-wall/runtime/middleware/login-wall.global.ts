@@ -15,16 +15,23 @@ function isWhitelisted(path: string): boolean {
 }
 
 export default defineNuxtRouteMiddleware(async (to) => {
-  if (isWhitelisted(to.path)) return;
+  if (isWhitelisted(to.path)) {
+    return;
+  }
 
   const { isAuthorized, user } = useCustomer();
   const { fetchSession } = useFetchSession();
-  const localePath = useLocalePath();
+  const localePath = useLocalizedPath();
   const b2bClassIds = (useRuntimeConfig().public.b2bClassIds as string)
     .split(',')
     .map((id) => Number(id.trim()));
 
-  await fetchSession();
+  // Load the session only until a user is known. Re-fetching on every navigation doubled the
+  // API calls and any failed request surfaced as "unknown error" toast to the customer.
+  // Login and logout update the user state themselves.
+  if (!user.value) {
+    await fetchSession();
+  }
 
   if (!isAuthorized.value) {
     return navigateTo({

@@ -14,14 +14,13 @@
     </UiButton>
   </SfTooltip>
 
-  <Teleport v-if="isOpen" to="body">
+  <Teleport v-if="isOpen" to="#app-container">
     <UiModal
       v-model="isOpen"
       data-testid="notify-me-modal"
       tag="section"
       role="dialog"
-      class="h-full w-full overflow-auto @md:w-[600px] @md:h-fit"
-      style="z-index: 9999"
+      class="h-full w-full overflow-auto @md:w-[600px] @md:h-fit z-max"
       aria-labelledby="notify-modal-title"
       aria-describedby="notify-modal-description"
     >
@@ -138,7 +137,7 @@ const { locale } = useI18n();
 const { getSetting } = useSiteSettings('cloudflareTurnstileApiSiteKey');
 const { send } = useNotification();
 const { loading, subscribe } = useNotifyMe();
-const localePath = useLocalePath();
+const localePath = useLocalizedPath();
 
 const turnstileSiteKey = getSetting() ?? '';
 

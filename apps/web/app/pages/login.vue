@@ -22,7 +22,7 @@ useHead({
 });
 
 const router = useRouter();
-const localePath = useLocalePath();
+const localePath = useLocalizedPath();
 
 const navigateAfterAuth = () => {
   const redirectUrl = router.currentRoute.value.query.redirect as string;

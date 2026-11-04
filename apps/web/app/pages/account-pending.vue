@@ -5,7 +5,7 @@
       Ihr Account wurde angelegt, wartet aber noch auf die Freigabe durch unser Team.
       Sie werden benachrichtigt, sobald Ihr Zugang aktiviert wurde.
     </p>
-    <SfButton variant="secondary" @click="handleLogout">Abmelden</SfButton>
+    <UiButton variant="secondary" @click="handleLogout">Abmelden</UiButton>
   </div>
 </template>
 
@@ -13,10 +13,10 @@
 definePageMeta({ layout: 'login-wall' });
 
 const { logout: logoutUser } = useCustomer();
-const localePath = useLocalePath();
+const localePath = useLocalizedPath();
 
 async function handleLogout() {
   await logoutUser();
-  navigateTo(localePath('/login'));
+  await navigateTo(localePath('/login'));
 }
 </script>

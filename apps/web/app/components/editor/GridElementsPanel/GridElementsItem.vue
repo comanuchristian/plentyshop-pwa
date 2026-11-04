@@ -2,7 +2,7 @@
   <div class="relative">
     <div
       v-if="!customAdd"
-      class="no-drag absolute inset-x-0 top-0 -translate-y-1/2 h-3 z-20 flex items-center justify-center cursor-pointer"
+      class="no-drag absolute inset-x-0 top-0 -translate-y-1/2 h-3 z-editor-inline flex items-center justify-center cursor-pointer"
       @mouseenter="insertHovered = true"
       @mouseleave="insertHovered = false"
       @click.stop="emit('insert-before', block, $event.currentTarget as HTMLElement)"
@@ -13,7 +13,7 @@
       />
       <div
         v-show="insertHovered"
-        class="relative w-4 h-4 rounded-full bg-editor-accent text-white flex items-center justify-center flex-shrink-0 z-10 shadow-sm"
+        class="relative w-4 h-4 rounded-full bg-editor-accent text-white flex items-center justify-center flex-shrink-0 z-dropdown shadow-sm"
       >
         <SfIconAdd size="xs" />
       </div>
@@ -55,7 +55,7 @@
             : 'text-editor-text-ghost italic'
         "
       >
-        {{ block.name !== 'EmptyGridBlock' ? getBlockDisplayName(block.name) : getEditorTranslation('empty-block') }}
+        {{ blockLabel }}
       </span>
 
       <SfIconVisibilityOff
@@ -128,6 +128,7 @@ const props = defineProps<{
   minItemsReached: boolean;
   isActive?: boolean;
   parentUuid?: string;
+  customLabel?: string;
 }>();
 
 const emit = defineEmits<{
@@ -143,6 +144,13 @@ const emit = defineEmits<{
 const isHovered = ref(false);
 const insertHovered = ref(false);
 const isVisible = computed(() => (props.block.configuration as Record<string, unknown>)?.visible !== false);
+
+const blockLabel = computed(() => {
+  if (props.block.name === 'EmptyGridBlock') {
+    return getEditorTranslation('empty-block');
+  }
+  return props.customLabel || getBlockDisplayName(props.block.name);
+});
 </script>
 
 <i18n lang="json">

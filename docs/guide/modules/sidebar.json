@@ -12,6 +12,10 @@
         "link": "/guide/modules/components.md"
       },
       {
+        "text": "Blocks",
+        "link": "/guide/modules/blocks.md"
+      },
+      {
         "text": "Inject components into shop areas",
         "link": "/guide/modules/inject-components.md"
       },
@@ -38,6 +42,32 @@
       {
         "text": "Custom JS & CSS",
         "link": "/guide/modules/custom-js-css.md"
+      },
+      {
+        "text": "Publishing",
+        "link": "/guide/modules/publishing.md"
+      }
+    ]
+  },
+  {
+    "text": "Marketplace",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "Introduction",
+        "link": "/guide/modules/marketplace/introduction.md"
+      },
+      {
+        "text": "Setup",
+        "link": "/guide/modules/marketplace/setup.md"
+      },
+      {
+        "text": "Publishing",
+        "link": "/guide/modules/marketplace/publishing.md"
+      },
+      {
+        "text": "Gates",
+        "link": "/guide/modules/marketplace/gates.md"
       }
     ]
   },

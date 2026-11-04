@@ -15,7 +15,7 @@ mockNuxtImport('useWishlist', () => useWishlistMock);
 mockNuxtImport('useCart', () => useCartMock);
 mockNuxtImport('useCustomer', () => useCustomerMock);
 mockNuxtImport('useLocalePath', () => () => (path: string) => path);
-mockNuxtImport('useRoute', () => () => ({ path: '/' }));
+mockNuxtImport('useRoute', () => () => ({ path: '/', meta: {} }));
 
 const stubs = {
   NuxtLink: { template: '<a :href="to"><slot /></a>', props: ['to'] },
@@ -42,7 +42,7 @@ describe('blocks/NavbarBottom.vue', () => {
     expect(nav.classes()).toContain('fixed');
     expect(nav.classes()).toContain('bottom-0');
     expect(nav.classes()).toContain('left-0');
-    expect(nav.classes()).toContain('z-10');
+    expect(nav.classes()).toContain('z-sticky');
     expect(nav.classes()).toContain('w-full');
   });
 

@@ -98,7 +98,11 @@
           class="relative @md:sticky mt-4 @md:top-20 h-fit"
           :class="{ 'pointer-events-none opacity-50': offerLoading }"
         >
-          <SfLoaderCircular v-if="offerLoading" class="absolute top-[130px] right-0 left-0 m-auto z-[999]" size="2xl" />
+          <SfLoaderCircular
+            v-if="offerLoading"
+            class="absolute top-[130px] right-0 left-0 m-auto z-loader"
+            size="2xl"
+          />
           <div class="border rounded-md p-4 shadow-lg">
             <div class="flex justify-between mb-4">
               <p class="font-bold text-xl">{{ t('common.labels.orderSummary') }}</p>
@@ -191,13 +195,12 @@
 <script lang="ts" setup>
 import { offerGetters } from '@plentymarkets/shop-api';
 import { SfCheckbox, SfLoaderCircular, SfIconClose } from '@storefront-ui/vue';
-import { paths } from '~/utils/paths';
 import type { OfferPageContentProps } from './types';
 
 const { loading: offerLoading } = useOffer();
 const { send } = useNotification();
 const { locale } = useI18n();
-const localePath = useLocalePath();
+const localePath = useLocalizedPath();
 const props = defineProps<OfferPageContentProps>();
 const emit = defineEmits(['accept', 'decline']);
 const openModal = ref(false);

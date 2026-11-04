@@ -6,6 +6,8 @@ import { noMultipleTemplateCallbacks } from './eslint-rules/no-multiple-template
 import { fileOrganizationTypes } from './eslint-rules/file-organization-types.js';
 import { noBareTailwindResponsiveInContainer } from './eslint-rules/no-bare-responsive-in-container.js';
 import { noNamedReexportInBarrel } from './eslint-rules/no-named-reexport-in-barrel.js';
+import { enforceZIndexTokens } from './eslint-rules/enforce-z-index-tokens.js';
+import { noUseLocalePath } from './eslint-rules/no-use-locale-path.js';
 
 export default withNuxt(
   {
@@ -34,6 +36,8 @@ export default withNuxt(
           'file-organization-types': fileOrganizationTypes,
           'no-bare-responsive-in-container': noBareTailwindResponsiveInContainer,
           'no-named-reexport-in-barrel': noNamedReexportInBarrel,
+          'enforce-z-index-tokens': enforceZIndexTokens,
+          'no-use-locale-path': noUseLocalePath,
         }
       }
     },
@@ -102,6 +106,15 @@ export default withNuxt(
       'custom-rules/file-organization-types': 'error',
     }
   },
+  {
+    files: [
+      'app/**/*.vue',
+      'modules/**/*.vue',
+    ],
+    rules: {
+      'custom-rules/enforce-z-index-tokens': 'error',
+    },
+  },
   // Everything inside app/pages/, app/layouts/, and most of app/components/ is rendered
   // inside the Tailwind @container defined in app.vue -> enforce @-prefixed container variants.
   // Excluded: editor overlay components and settings/editor panels which live outside @container.
@@ -133,6 +146,19 @@ export default withNuxt(
     files: ['app/composables/**/index.ts', 'app/utils/**/index.ts'],
     rules: {
       'custom-rules/no-named-reexport-in-barrel': 'error',
+    },
+  },
+  {
+    files: ['**/*.{ts,vue}'],
+    ignores: [
+      'app/composables/useUrlPageMeta/useUrlPageMeta.ts',
+      'app/composables/useLocalization/useLocalization.ts',
+      'app/composables/useLocalizedPath/useLocalizedPath.ts',
+      'app/components/ui/PurchaseCard/PurchaseCard.vue',
+      'app/components/TextContent/TextContent.vue',
+    ],
+    rules: {
+      'custom-rules/no-use-locale-path': 'error',
     },
   },
 );

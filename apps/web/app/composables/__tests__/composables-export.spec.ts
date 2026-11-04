@@ -49,6 +49,9 @@ describe('composables index exports', () => {
     'useBlocksHighlight',
     'useMultiGridQuickAdd',
     'useColumnSticky',
+    'useEditorItemProperties',
+    'useAiDraftFlow',
+    'useAiTextGeneration',
   ];
 
   const allFileModules = fs

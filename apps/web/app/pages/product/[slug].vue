@@ -20,7 +20,7 @@ const route = useRoute();
 const { setCurrentProduct } = useProducts();
 const { setBlocksListContext } = useBlocksList();
 const { setProductMetaData, setProductRobotsMetaData, setProductCanonicalMetaData } = useStructuredData();
-const { buildProductLanguagePath } = useLocalization();
+const localePath = useLocalizedPath();
 const { productParams, productId } = createProductParams(route.params);
 const { productForEditor, fetchProduct, setProductMeta, setBreadcrumbs, breadcrumbs } = useProduct(productId);
 const product = productForEditor;
@@ -30,18 +30,21 @@ const { open } = useProductLegalDetailsDrawer();
 const { setPageMeta } = usePageMeta();
 const { resetNotification } = useEditModeNotification(disableActions);
 const { isAuthorized } = useCustomer();
-const { variationId } = useProductAttributes();
+const { variationId, itemId } = useProductAttributes();
+const { addLastSeen } = useLastSeen();
 let variationWatchHandler: WatchStopHandle | undefined;
 
 definePageMeta({
   layout: false,
   path: '/:slug*:sep(/a-|_):itemId',
+  alias: ['/:sep(a-):itemId'],
   validate: async (route) => {
     return validateProductParams(route.params);
   },
   type: 'product',
   isBlockified: true,
   identifier: 0,
+  cacheControl: getCacheControl(),
 });
 
 const showRecommended = ref(false);
@@ -69,6 +72,7 @@ setCurrentProduct(productForEditor.value || ({} as Product));
 setProductMeta();
 setBlocksListContext('product');
 setBreadcrumbs();
+addLastSeen(product.value);
 
 async function fetchReviews() {
   const productVariationId = productGetters.getVariationId(product.value);
@@ -96,9 +100,7 @@ watch(
   (value, oldValue) => {
     if (value !== oldValue) {
       navigateTo({
-        path: buildProductLanguagePath(
-          `/${productGetters.getUrlPath(product.value)}_${productGetters.getItemId(product.value)}`,
-        ),
+        path: localePath(`/${productGetters.getUrlPath(product.value)}_${productGetters.getItemId(product.value)}`),
         query: route.query,
         replace: true,
       });
@@ -148,6 +150,7 @@ const observeRecommendedSection = () => {
 async function handleVariationChange() {
   if (Number(productParams.variationId) !== variationId.value && variationId.value > 0) {
     try {
+      productParams.id = itemId.value.toString();
       productParams.variationId = variationId.value;
       await fetchProduct(productParams);
       setCurrentProduct(productForEditor.value || ({} as Product));

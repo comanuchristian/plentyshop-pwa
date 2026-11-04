@@ -17,6 +17,11 @@ export default defineNuxtModule({
       ],
     };
 
+    // Plenty's unit tests expect an open shop; the wall would redirect every route to /login
+    if (nuxt.options.test) {
+      return;
+    }
+
     addRouteMiddleware({
       name: 'login-wall',
       path: resolver.resolve('./runtime/middleware/login-wall.global'),
