@@ -1,3 +1,5 @@
+import { isClassAllowed, parseClassIds } from '../utils/access';
+
 const WHITELIST = [
   '/login',
   '/reset-password',
@@ -22,9 +24,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
   const { isAuthorized, user } = useCustomer();
   const { fetchSession } = useFetchSession();
   const localePath = useLocalizedPath();
-  const b2bClassIds = (useRuntimeConfig().public.b2bClassIds as string)
-    .split(',')
-    .map((id) => Number(id.trim()));
+  const blockedClassIds = parseClassIds(useRuntimeConfig().public.b2bBlockedClassIds as string);
 
   // Load the session only until a user is known. Re-fetching on every navigation doubled the
   // API calls and any failed request surfaced as "unknown error" toast to the customer.
@@ -40,7 +40,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
     });
   }
 
-  if (!b2bClassIds.includes(user.value?.classId ?? 0)) {
+  if (!isClassAllowed(user.value?.classId, blockedClassIds)) {
     return navigateTo(localePath('/account-pending'));
   }
 });
